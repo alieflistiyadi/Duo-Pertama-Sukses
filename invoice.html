@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice - DuoPertamaSukses</title>
+    <style>
+      body {
+        font-family: "Times New Roman", Times, serif;
+        margin: 0;
+        padding: 40px;
+        background-color: #f9f9f9;
+        color: #222;
+      }
+
+      .invoice-container {
+        background-color: #fff;
+        padding: 50px;
+        max-width: 850px;
+        margin: auto;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #000;
+        padding-bottom: 15px;
+      }
+
+      /* COMPANY HEADER STYLE (updated) */
+      .company-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .company-header img {
+        width: 45px;
+        height: 45px;
+      }
+
+      .company-text h2 {
+        margin: 0;
+        font-size:20 px;
+        font-weight: bold;
+        color: #120101; /* biru elegan */
+      }
+
+      .company-text p {
+        margin: 2px 0;
+        font-size: 15px;
+        color: #333;
+      }
+
+      .invoice-title {
+        text-align: right;
+      }
+
+      .invoice-title h1 {
+        margin: 0;
+        font-size: 30px;
+        color: #000;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .invoice-metadata {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .metadata-section {
+        width: 48%;
+        font-size: 14px;
+      }
+
+      .metadata-section h3 {
+        margin-bottom: 8px;
+        border-bottom: 1px solid #000;
+        font-size: 16px;
+        text-transform: uppercase;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 40px;
+      }
+
+      th,
+      td {
+        border: 1px solid #000;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      th {
+        background-color: #e6e6e6;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #f5f5f5;
+      }
+
+      .totals {
+        margin-top: 30px;
+        width: 100%;
+      }
+
+      .totals table {
+        width: 300px;
+        float: right;
+        border: none;
+      }
+
+      .totals td {
+        border: none;
+        padding: 6px 0;
+        font-size: 15px;
+      }
+
+      .totals td.label {
+        text-align: left;
+      }
+
+      .totals td.value {
+        text-align: right;
+      }
+
+      .notes {
+        margin-top: 60px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 60px;
+        font-size: 13px;
+        color: #555;
+        border-top: 1px solid #ccc;
+        padding-top: 10px;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .invoice-container {
+          box-shadow: none;
+          border: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="invoice-container">
+      <header>
+        <!-- Left side: Company logo + info -->
+        <div class="company-header">
+          <img src="assets/img/dps-logo.png" alt="DPS Logo" />
+          <div class="company-text">
+            <h2>Cv. Duo Pertama Sukses</h2>
+            <p>Jl. Industri Raya No. 12, Cikarang, Indonesia</p>
+            <p>Email: info@duopertamasukses.com</p>
+          </div>
+        </div>
+
+        <!-- Right side: Invoice title -->
+        <div class="invoice-title">
+          <h1>INVOICE</h1>
+          <p>No: <strong>DPS/INV/2025/0101</strong></p>
+          <p>Date: <strong>31 October 2025</strong></p>
+        </div>
+      </header>
+
+      <section class="invoice-metadata">
+        <div class="metadata-section">
+          <h3>Bill From</h3>
+          <p><strong>DuoPertamaSukses</strong></p>
+          <p>Jl. Industri Raya No. 12, Cikarang, Bekasi</p>
+          <p>Email: finance@duopertamasukses.com</p>
+          <p>Phone: +62 21 555 8899</p>
+        </div>
+
+        <div class="metadata-section">
+          <h3>Bill To</h3>
+          <p><strong>PT Plastik Sejahtera</strong></p>
+          <p>Jl. Gatot Subroto No. 45, Jakarta</p>
+          <p>Email: purchasing@plastiksejahtera.co.id</p>
+          <p>Phone: +62 21 777 9900</p>
+        </div>
+      </section>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Description</th>
+            <th>Quantity</th>
+            <th>Unit Price (Rp)</th>
+            <th>Total (Rp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Biji Plastik PP</td>
+            <td>50 kg</td>
+            <td>25,000</td>
+            <td>1,250,000</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Biji Plastik PET</td>
+            <td>30 kg</td>
+            <td>28,000</td>
+            <td>840,000</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Jasa Pengiriman</td>
+            <td>1</td>
+            <td>150,000</td>
+            <td>150,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <table>
+          <tr>
+            <td class="label">Subtotal</td>
+            <td class="value">Rp 2,240,000</td>
+          </tr>
+          <tr>
+            <td class="label">Tax (10%)</td>
+            <td class="value">Rp 224,000</td>
+          </tr>
+          <tr>
+            <td class="label"><strong>Total</strong></td>
+            <td class="value"><strong>Rp 2,464,000</strong></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="notes">
+        <p><strong>Payment Terms:</strong></p>
+        <p>
+          Payment is due within <strong>7 (seven) days</strong> from the date of
+          invoice. Late payment may result in additional administrative fees.
+        </p>
+        <p>
+          Please transfer the total amount to the following account:<br />
+          <strong>Bank BCA - Account No. 123 456 7890<br />
+          a.n. PT DuoPertamaSukses</strong>
+        </p>
+      </div>
+
+      <footer>
+        <p>
+          This document was generated electronically and does not require a
+          physical signature.
+        </p>
+        <p>&copy; 2025 DuoPertamaSukses. All Rights Reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>
